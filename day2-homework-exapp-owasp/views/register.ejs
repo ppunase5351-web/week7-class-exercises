@@ -1,0 +1,26 @@
+<%- include('header'); %>
+<%- include('nav'); %>
+<main>
+<h3>
+    Sign Up
+</h3>
+<form action="/register" method="POST">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" value="<%= values.username || '' %>">
+    <% if (errors.username) { %><div class="field-error"><%= errors.username %></div><% } %>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password">
+    <% if (errors.password) { %><div class="field-error"><%= errors.password %></div><% } %>
+
+    <label for="email">Email</label>
+    <input type="email" name="email" id="email" value="<%= values.email || '' %>">
+    <% if (errors.email) { %><div class="field-error"><%= errors.email %></div><% } %>
+
+    <label for="phone">Phone</label>
+    <input type="text" name="phone" id="phone" value="<%= values.phone || '' %>">
+    <% if (errors.phone) { %><div class="field-error"><%= errors.phone %></div><% } %>
+
+    <button class="btn btn-success">Submit</button>
+</form>
+</main>
